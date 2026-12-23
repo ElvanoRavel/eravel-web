@@ -139,9 +139,35 @@ if (arcadeChase) {
 const chatButton = document.querySelector(".chat-bubble");
 const talkDialog = document.querySelector(".talk-dialog");
 const talkDialogClose = document.querySelector(".talk-dialog-close");
+const communityButton = document.querySelector(".contact-link");
+const communityDialog = document.querySelector("#community-dialog");
+const communityDialogClose = document.querySelector(".community-dialog__close");
+const classCards = document.querySelectorAll(".class-card");
+const classStatusDialog = document.querySelector(".class-status-dialog");
+const classStatusClose = document.querySelector(".class-status-close");
+const devsecCard = document.querySelector(".business-card--devsec");
+const businessMaintenanceDialog = document.querySelector(".business-maintenance-dialog");
+const businessMaintenanceClose = document.querySelector(".business-maintenance-close");
 
 chatButton?.addEventListener("click", () => talkDialog?.showModal());
 talkDialogClose?.addEventListener("click", () => talkDialog?.close());
+communityButton?.addEventListener("click", () => communityDialog?.showModal());
+communityDialogClose?.addEventListener("click", () => communityDialog?.close());
+communityDialog?.addEventListener("click", (event) => {
+  if (event.target === communityDialog) communityDialog.close();
+});
+classCards.forEach((card) => {
+  card.addEventListener("click", (event) => {
+    event.preventDefault();
+    classStatusDialog?.showModal();
+  });
+});
+classStatusClose?.addEventListener("click", () => classStatusDialog?.close());
+devsecCard?.addEventListener("click", (event) => {
+  event.preventDefault();
+  businessMaintenanceDialog?.showModal();
+});
+businessMaintenanceClose?.addEventListener("click", () => businessMaintenanceDialog?.close());
 
 const supportsPointerTrail = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const supportsTouchTrail = window.matchMedia("(pointer: coarse)").matches;

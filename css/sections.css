@@ -100,6 +100,94 @@
   background-size: 8vw 100%;
 }
 
+.my-classes .project-image.class-card__image {
+  background:
+    radial-gradient(ellipse at 70% 28%, rgba(232, 89, 99, 0.2), transparent 38%),
+    linear-gradient(135deg, #261b22, #50323b 54%, #18151a);
+}
+
+.class-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.class-card:focus-visible {
+  border-radius: clamp(24px, 3.2vw, 40px);
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.my-classes .class-card__image::before {
+  content: none;
+}
+
+.my-classes .class-card--blue-team .project-image.class-card__image {
+  background:
+    radial-gradient(ellipse at 30% 72%, rgba(87, 161, 224, 0.22), transparent 40%),
+    linear-gradient(135deg, #172535, #304a63 54%, #131a21);
+}
+
+.my-classes .class-card--malware .project-image.class-card__image {
+  background:
+    radial-gradient(ellipse at 70% 32%, rgba(156, 123, 214, 0.22), transparent 38%),
+    linear-gradient(135deg, #211f32, #453d5c 54%, #191721);
+}
+
+.class-card__icon {
+  position: relative;
+  z-index: 1;
+  width: clamp(54px, 9vw, 112px);
+  aspect-ratio: 1;
+  stroke: rgba(255, 255, 255, 0.88);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+}
+
+.business-image.business-image--devsec {
+  background: #080808;
+}
+
+.business-image.business-image--centa {
+  background:
+    radial-gradient(ellipse at 32% 68%, rgba(96, 165, 250, 0.32), transparent 40%),
+    linear-gradient(135deg, #17243b, #31568a 55%, #141c2b);
+}
+
+.business-card {
+  display: block;
+  color: inherit;
+}
+
+.business-card:focus-visible {
+  border-radius: clamp(24px, 3.2vw, 40px);
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.business-image .business-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  color: #fff;
+  letter-spacing: 0.14em;
+}
+
+.business-wordmark strong {
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 700;
+}
+
+.business-wordmark small {
+  font-size: clamp(9px, 1.2vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+}
+
 .work-title {
   width: 100%;
   margin: 0;
@@ -191,7 +279,7 @@
   content: "";
 }
 
-.project-image span {
+.project-image > span {
   position: relative;
   padding: 0;
   border: 0;
@@ -219,7 +307,7 @@
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: clamp(2px, 1.75cqw, 7px);
+  gap: clamp(1px, 0.8cqw, 3px);
   max-width: calc(100% - 2 * clamp(4px, 4cqw, 16px));
   padding: clamp(4px, 2.5cqw, 10px) clamp(4px, 3.5cqw, 14px);
   border-radius: 999px;
@@ -501,7 +589,7 @@
   display: inline-flex;
   min-height: 38px;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   padding: 0 16px;
   border: 1px solid rgba(0, 0, 0, 0.75);
   border-radius: 999px;
@@ -510,6 +598,8 @@
   color: #111;
   font-size: 12px;
   font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
   animation: text-enter 650ms 160ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
@@ -517,15 +607,6 @@
 .contact-link:hover {
   box-shadow: 4px 5px 0 #111;
   transform: translate(-2px, -2px);
-}
-
-.contact-link span {
-  display: inline-block;
-  transition: transform 220ms ease;
-}
-
-.contact-link:hover span {
-  transform: translateY(3px);
 }
 
 .profile-photo {

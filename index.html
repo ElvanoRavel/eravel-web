@@ -11,10 +11,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/components.css" />
-    <link rel="stylesheet" href="css/sections.css" />
+    <link rel="stylesheet" href="css/components.css?v=10" />
+    <link rel="stylesheet" href="css/sections.css?v=7" />
     <link rel="stylesheet" href="css/animations.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/responsive.css?v=11" />
   </head>
   <body>
     <main>
@@ -26,7 +26,14 @@
               <strong>Elvano Ravel</strong>
             </div>
           </div>
-          <a class="contact-link" href="#contact-title">Get in touch <span aria-hidden="true">↓</span></a>
+          <button
+            class="contact-link"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="community-dialog"
+          >
+            Join Community
+          </button>
         </header>
 
         <div class="arcade-chase" aria-hidden="true">
@@ -54,68 +61,146 @@
         </div>
       </section>
 
+      <section class="my-work my-classes" aria-labelledby="classes-title">
+        <h2 class="work-title" id="classes-title" data-reveal>My Classes</h2>
+        <div class="project-grid">
+          <a
+            class="project-card class-card class-card--red-team"
+            href="#class-status-dialog"
+            aria-haspopup="dialog"
+            aria-controls="class-status-dialog"
+            data-reveal
+          >
+            <div class="project-image class-card__image">
+              <img src="assets/red-team-logo.png" alt="Logo Red Team" />
+              <div class="project-link class-card__view" aria-hidden="true">
+                Join Us <span aria-hidden="true">&gt;</span>
+              </div>
+            </div>
+            <h3>Red Team</h3>
+          </a>
+          <a
+            class="project-card class-card class-card--blue-team"
+            href="#class-status-dialog"
+            aria-haspopup="dialog"
+            aria-controls="class-status-dialog"
+            data-reveal
+          >
+            <div class="project-image class-card__image">
+              <img src="assets/blue-team-logo.png" alt="Logo Blue Team" />
+              <div class="project-link class-card__view" aria-hidden="true">
+                Join Us <span aria-hidden="true">&gt;</span>
+              </div>
+            </div>
+            <h3>Blue Team</h3>
+          </a>
+          <a
+            class="project-card class-card class-card--malware"
+            href="#class-status-dialog"
+            aria-haspopup="dialog"
+            aria-controls="class-status-dialog"
+            data-reveal
+          >
+            <div class="project-image class-card__image">
+              <img src="assets/malware-development-logo.png" alt="Logo Malware Development" />
+              <div class="project-link class-card__view" aria-hidden="true">
+                Join Us <span aria-hidden="true">&gt;</span>
+              </div>
+            </div>
+            <h3>Malware Development</h3>
+          </a>
+        </div>
+      </section>
+
+      <section class="my-work my-business" aria-labelledby="business-title">
+        <h2 class="work-title" id="business-title" data-reveal>My Business</h2>
+        <div class="project-grid">
+          <a
+            class="project-card business-card business-card--devsec"
+            href="#business-maintenance-dialog"
+            aria-haspopup="dialog"
+            aria-controls="business-maintenance-dialog"
+            data-reveal
+          >
+            <div class="project-image has-photo business-image business-image--devsec">
+              <img src="assets/devsec-indonesia-logo.jpg" alt="" />
+            </div>
+            <h3>DevSec Indonesia</h3>
+          </a>
+          <a
+            class="project-card business-card business-card--centa"
+            href="https://centa.ltd"
+            data-reveal
+          >
+            <div class="project-image has-photo business-image business-image--centa">
+              <img src="assets/centa-limited-logo.jpg" alt="" />
+            </div>
+            <h3>Centa Limited</h3>
+          </a>
+        </div>
+      </section>
+
       <section class="my-work" aria-labelledby="work-title">
         <h2 class="work-title" id="work-title" data-reveal>My Work</h2>
         <div class="project-grid">
           <article class="project-card" data-reveal>
             <div class="project-image has-photo">
-              <img src="assets/project-01.png" alt="Potret hologram digital wanita berbasis biner" />
-              <a class="project-link" href="projects/ellen-ai-deepfake.html">
-                View Project <span aria-hidden="true">&gt;</span>
+              <img src="assets/apk-builder.png" alt="Tampilan aplikasi APK Builder di laptop dan ponsel" />
+              <a class="project-link" href="projects/zeus-apk-builder.html">
+                View <span aria-hidden="true">&gt;</span>
               </a>
             </div>
-            <h3>Ellen - Ai Deepfake</h3>
+            <h3>APK Builder</h3>
           </article>
           <article class="project-card" data-reveal>
             <div class="project-image has-photo">
-              <img src="assets/project-03.png" alt="Logo N holografis dari kode biner bercahaya biru" />
+              <img src="assets/ai-deepfake.png" alt="Ilustrasi wajah dengan sisi asli dan sisi deepfake berbasis AI" />
+              <a class="project-link" href="projects/ellen-ai-deepfake.html">
+                View <span aria-hidden="true">&gt;</span>
+              </a>
+            </div>
+            <h3>AI Deepfake</h3>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-image has-photo">
+              <img src="assets/ai-agentic.png" alt="Agen AI dengan perisai keamanan siber" />
+              <a class="project-link" href="projects/ai-agentic-cyber.html">
+                View <span aria-hidden="true">&gt;</span>
+              </a>
+            </div>
+            <h3>Ai Agentic Cyber</h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="my-work-continuation" aria-label="More projects">
+        <div class="project-grid">
+          <article class="project-card" data-reveal>
+            <div class="project-image has-photo">
+              <img src="assets/ai-call-center.png" alt="Robot asisten AI memakai headset di samping telepon" />
+              <a class="project-link" href="projects/ai-call-center.html">
+                View <span aria-hidden="true">&gt;</span>
+              </a>
+            </div>
+            <h3>Ai Call Center</h3>
+          </article>
+          <article class="project-card" data-reveal>
+            <div class="project-image has-photo">
+              <img src="assets/nfc-payment.png" alt="Smartphone melakukan pembayaran nirkontak menggunakan NFC" />
               <a class="project-link" href="projects/nfc-relay-attack.html">
-                View Project <span aria-hidden="true">&gt;</span>
+                View <span aria-hidden="true">&gt;</span>
               </a>
             </div>
             <h3>Nfc Relay Attack</h3>
           </article>
           <article class="project-card" data-reveal>
             <div class="project-image has-photo">
-              <img src="assets/project-06.png" alt="Zeus holografis dengan petir digital bercahaya biru" />
-              <a class="project-link" href="projects/zeus-apk-builder.html">
-                View Project <span aria-hidden="true">&gt;</span>
-              </a>
-            </div>
-            <h3>Zeus - Apk Builder</h3>
-          </article>
-        </div>
-      </section>
-
-      <section class="my-work-continuation" aria-labelledby="work-continuation-title">
-        <h2 class="work-title" id="work-continuation-title" data-reveal>More projects</h2>
-        <div class="project-grid">
-          <article class="project-card" data-reveal>
-            <div class="project-image has-photo">
-              <img src="assets/project-04.png" alt="Merpati holografik dari kode biner bercahaya biru" />
+              <img src="assets/malware.png" alt="Ilustrasi file berbahaya dengan ikon bug dan tanda peringatan" />
               <a class="project-link" href="projects/pigeonseye-malware.html">
-                View Project <span aria-hidden="true">&gt;</span>
+                View <span aria-hidden="true">&gt;</span>
               </a>
             </div>
-            <h3>PigeonsEye - Malware</h3>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-image has-photo">
-              <img src="assets/project-05.png" alt="Agen AI sibernetik bercahaya biru dari kode biner" />
-              <a class="project-link" href="projects/ai-agentic-cyber.html">
-                View Project <span aria-hidden="true">&gt;</span>
-              </a>
-            </div>
-            <h3>Ai Agentic Cyber</h3>
-          </article>
-          <article class="project-card" data-reveal>
-            <div class="project-image has-photo">
-              <img src="assets/project-02.png" alt="Gagang telepon holografik dari kode biner bercahaya biru" />
-              <a class="project-link" href="projects/ai-call-center.html">
-                View Project <span aria-hidden="true">&gt;</span>
-              </a>
-            </div>
-            <h3>Ai Call Center</h3>
+            <h3>Malware</h3>
           </article>
         </div>
       </section>
@@ -192,10 +277,92 @@
         </svg>
       </button>
     </div>
-    <dialog class="talk-dialog" id="talk-dialog" aria-labelledby="talk-dialog-message">
+    <dialog
+      class="talk-dialog talk-dialog--dark"
+      id="talk-dialog"
+      aria-labelledby="talk-dialog-title"
+      aria-describedby="talk-dialog-description"
+    >
       <button class="talk-dialog-close" type="button" aria-label="Tutup">×</button>
-      <p id="talk-dialog-message" lang="id">Hi, terimakasih sudah mengunjungi portfolio saya, fitur talk with ai akan segera hadir ya!</p>
+      <div class="dialog-status" role="status" aria-live="polite">
+        <span class="dialog-status-loader" aria-hidden="true"></span>
+        <h2 id="talk-dialog-title">Talk with AI</h2>
+        <p id="talk-dialog-description" lang="id">
+          Fitur Talk with AI sedang dipersiapkan. Silakan kembali lagi nanti.
+        </p>
+      </div>
     </dialog>
-    <script src="js/main.js" defer></script>
+    <dialog
+      class="talk-dialog talk-dialog--dark class-status-dialog"
+      id="class-status-dialog"
+      aria-labelledby="class-status-title"
+      aria-describedby="class-status-description"
+    >
+      <button class="talk-dialog-close class-status-close" type="button" aria-label="Tutup">×</button>
+      <div class="dialog-status" role="status" aria-live="polite">
+        <span class="dialog-status-loader" aria-hidden="true"></span>
+        <h2 id="class-status-title" lang="id">Kelas segera hadir</h2>
+        <p id="class-status-description" lang="id">
+          Website masih dalam pengembangan. Informasi kelas akan segera tersedia.
+        </p>
+      </div>
+    </dialog>
+    <dialog
+      class="community-dialog"
+      id="community-dialog"
+      aria-labelledby="community-dialog-brand-name"
+      aria-describedby="community-dialog-description"
+    >
+      <button class="community-dialog__close" type="button" aria-label="Tutup">×</button>
+      <div class="community-dialog__content">
+        <div class="community-dialog__brand">
+          <img
+            class="community-dialog__logo"
+            src="assets/devsec-indonesia-logo.jpg"
+            alt=""
+          />
+          <div>
+            <p class="community-dialog__brand-name" id="community-dialog-brand-name">DevSec Indonesia</p>
+            <p class="community-dialog__brand-type">Komunitas Telegram</p>
+          </div>
+        </div>
+        <p class="community-dialog__description" id="community-dialog-description" lang="id">
+          Diskusi keamanan siber, berbagi insight, update komunitas, dan belajar bareng kita.
+        </p>
+        <a
+          class="community-dialog__join"
+          href="https://t.me/DevSecIndonesia"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="community-dialog__join-mark" aria-hidden="true">
+            <svg class="community-dialog__telegram-icon" viewBox="0 0 24 24">
+              <path d="M21.8 3.2 18.6 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.1.6l.4-5.2 9.5-8.6c.4-.4-.1-.6-.6-.2L6 13.5l-5.1-1.6c-1.1-.3-1.1-1.1.2-1.6L20.9 2c1-.4 1.8.2.9 1.2Z" />
+            </svg>
+          </span>
+          <span class="community-dialog__join-copy">
+            <span class="community-dialog__join-title">Buka grup Telegram</span>
+            <span class="community-dialog__join-url">t.me/DevSecIndonesia</span>
+          </span>
+          <span class="community-dialog__join-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </dialog>
+    <dialog
+      class="talk-dialog talk-dialog--dark business-maintenance-dialog"
+      id="business-maintenance-dialog"
+      aria-labelledby="business-maintenance-title"
+      aria-describedby="business-maintenance-description"
+    >
+      <button class="talk-dialog-close business-maintenance-close" type="button" aria-label="Tutup">×</button>
+      <div class="dialog-status" role="status" aria-live="polite">
+        <span class="dialog-status-loader" aria-hidden="true"></span>
+        <h2 id="business-maintenance-title" lang="id">Website sedang dalam pemeliharaan</h2>
+        <p id="business-maintenance-description" lang="id">
+          Kami sedang melakukan pemeliharaan untuk meningkatkan layanan. Silakan coba kembali beberapa saat lagi.
+        </p>
+      </div>
+    </dialog>
+    <script src="js/main.js?v=4" defer></script>
   </body>
 </html>

@@ -53,6 +53,19 @@
     gap: clamp(8px, 2.2svh, 18px);
   }
 
+  .my-work:not(.my-business) .project-grid,
+  .my-work-continuation .project-grid,
+  .my-business .project-grid {
+    width: min(100%, 52vw, 23svh, 210px);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .my-work:not(.my-business) .project-card:last-child:nth-child(odd),
+  .my-work-continuation .project-card:last-child:nth-child(odd) {
+    grid-column: auto;
+    width: 100%;
+  }
+
   .project-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     width: calc((100% - clamp(8px, 2.2svh, 18px)) / 2);
@@ -74,13 +87,18 @@
   .project-link {
     bottom: clamp(4px, 4cqw, 8px);
     left: clamp(4px, 4cqw, 8px);
-    gap: clamp(2px, 1.75cqw, 5px);
+    gap: clamp(1px, 0.8cqw, 2px);
     max-width: calc(100% - 2 * clamp(4px, 4cqw, 8px));
     padding: clamp(3px, 2.2cqw, 7px) clamp(4px, 2.8cqw, 9px);
     font-size: clamp(6px, 3.5cqw, 12px);
   }
 
-  .project-image span {
+  .my-work:not(.my-business) .project-link,
+  .my-work-continuation .project-link {
+    font-size: clamp(8px, 2.2vw, 9px);
+  }
+
+  .project-image > span {
     padding: 5px 6px;
     font-size: clamp(6px, 1.8vw, 8px);
     letter-spacing: 0.06em;
@@ -168,7 +186,7 @@
 
   .project-card {
     grid-column: span 2;
-    max-width: min(380px, calc((100svh - 330px) / 2));
+    max-width: 380px;
   }
 
   .project-card:last-child:nth-child(odd) {
@@ -203,30 +221,33 @@
 }
 
 @media (orientation: landscape) and (max-height: 430px) and (max-width: 700px) {
-  .project-grid {
-    width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .my-work:not(.my-business) .project-grid,
+  .my-work-continuation .project-grid {
+    width: min(100%, 52vw, 23svh, 210px);
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .project-card,
-  .project-card:last-child:nth-child(odd) {
+  .my-work:not(.my-business) .project-card,
+  .my-work:not(.my-business) .project-card:last-child:nth-child(odd),
+  .my-work-continuation .project-card,
+  .my-work-continuation .project-card:last-child:nth-child(odd) {
     grid-column: auto;
     width: 100%;
-    max-width: none;
+    max-width: 100%;
   }
 
-  .project-image {
-    width: min(100%, clamp(64px, 9vw, 76px));
+  .my-work:not(.my-business) .project-image,
+  .my-work-continuation .project-image {
+    width: min(100%, 280px);
     justify-self: center;
   }
+}
 
-  .project-link {
-    gap: clamp(2px, 1.75cqw, 3px);
-    max-width: calc(100% - 2 * clamp(3px, 4cqw, 6px));
-    padding: clamp(3px, 2.2cqw, 5px) clamp(3px, 2.8cqw, 6px);
-    font-size: clamp(6px, 3.5cqw, 10px);
+@media (orientation: landscape) and (max-height: 430px) and (max-width: 700px) {
+  .my-work:not(.my-business) .project-grid,
+  .my-work-continuation .project-grid {
+    width: min(100%, 180px);
   }
-
 }
 
 @media (max-width: 300px) {
@@ -266,9 +287,9 @@
 }
 
 @media (max-width: 300px) and (min-height: 431px) {
-  .project-image {
-    width: min(100%, 80px);
-    justify-self: center;
+  .my-work:not(.my-business) .project-image,
+  .my-work-continuation .project-image {
+    width: 100%;
   }
 
   .project-link {
@@ -277,9 +298,9 @@
 }
 
 @media (min-width: 301px) and (max-width: 350px) and (min-height: 431px) {
-  .project-image {
-    width: min(100%, 80px);
-    justify-self: center;
+  .my-work:not(.my-business) .project-image,
+  .my-work-continuation .project-image {
+    width: 100%;
   }
 
   .project-link {
@@ -300,7 +321,7 @@
   }
 
   .project-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(8px, 2vw, 18px);
   }
 
@@ -313,7 +334,6 @@
 
   .project-image {
     aspect-ratio: 1;
-    width: min(100%, 180px);
     justify-self: center;
   }
 
@@ -331,7 +351,7 @@
   }
 
   .project-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -343,7 +363,7 @@
   }
 
   .project-image {
-    width: min(100%, clamp(64px, 9vw, 76px));
+    width: 100%;
   }
 }
 
