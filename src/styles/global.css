@@ -30,7 +30,7 @@ a {
   min-height: 100svh;
   overflow: hidden;
   background-color: #070713;
-  background-image: url("/assets/BG1.png");
+  background-image: url("/assets/BG1.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -1533,7 +1533,7 @@ a {
   place-items: center;
   min-height: 100svh;
   background-color: #f7f3e7;
-  background-image: url("/assets/BG7.png");
+  background-image: url("/assets/BG7.webp");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

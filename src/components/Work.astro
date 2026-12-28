@@ -18,12 +18,12 @@ const secondBrowserName = continuation ? "NFC Relay" : "Discord-bot";
           <div class="tablet-screen malware-tablet-screen">
             <video
               class="malware-tablet-video"
-              src="/assets/MlVid.mp4"
+              data-src="/assets/MlVid.mp4"
               autoplay
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="none"
               aria-hidden="true"
               tabindex="-1"
             >
@@ -60,7 +60,7 @@ const secondBrowserName = continuation ? "NFC Relay" : "Discord-bot";
             Your browser does not support HTML video.
           </video>
         ) : (
-          <img class="drafer-preview-image" src="/assets/PicDrafer2.png" alt="" />
+          <img class="drafer-preview-image" src="/assets/PicDrafer2.webp" alt="" loading="lazy" decoding="async" />
         )}
       </div>
 
@@ -75,7 +75,7 @@ const secondBrowserName = continuation ? "NFC Relay" : "Discord-bot";
           <span>NFC Relay</span>
           <span class="work-browser-dots">•••</span>
         </div>
-        <img class="nfc-preview-image" src="/assets/nfc-payment.png" alt="" />
+        <img class="nfc-preview-image" src="/assets/nfc-payment.webp" alt="" loading="lazy" decoding="async" />
       </div>
 
       <h3>NFC Relay</h3>
@@ -89,7 +89,7 @@ const secondBrowserName = continuation ? "NFC Relay" : "Discord-bot";
           <span>{secondBrowserName}</span>
           <span class="work-browser-dots">•••</span>
         </div>
-        <img class="discord-preview-image" src="/assets/PicDiscord.png" alt="" />
+        <img class="discord-preview-image" src="/assets/PicDiscord.webp" alt="" loading="lazy" decoding="async" />
       </div>
 
       <h3>{secondName}</h3>

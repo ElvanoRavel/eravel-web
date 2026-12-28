@@ -23,12 +23,43 @@ const { title = "Elvano - Portfolio" } = Astro.props;
     <slot />
     <script>
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const lazyVideos = [...document.querySelectorAll("video[data-src]")];
       const pauseAutoplayVideos = () => {
         if (!reducedMotion.matches) return;
         document.querySelectorAll("video[autoplay]").forEach((video) => video.pause());
       };
+      const loadVideo = (video) => {
+        if (reducedMotion.matches || !video.dataset.src) return;
+        video.src = video.dataset.src;
+        video.removeAttribute("data-src");
+        video.load();
+      };
+      let videoObserver;
+      if ("IntersectionObserver" in window) {
+        videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            loadVideo(entry.target);
+            if (!entry.target.dataset.src) videoObserver.unobserve(entry.target);
+          });
+        }, { rootMargin: "0px" });
+        lazyVideos.forEach((video) => videoObserver.observe(video));
+      } else if (!reducedMotion.matches) {
+        lazyVideos.forEach(loadVideo);
+      }
       pauseAutoplayVideos();
-      reducedMotion.addEventListener("change", pauseAutoplayVideos);
+      reducedMotion.addEventListener("change", () => {
+        pauseAutoplayVideos();
+        if (reducedMotion.matches) return;
+        lazyVideos.forEach((video) => {
+          const bounds = video.getBoundingClientRect();
+          if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+            loadVideo(video);
+            videoObserver?.unobserve(video);
+          }
+        });
+        if (!videoObserver) lazyVideos.forEach(loadVideo);
+      });
 
       document.querySelectorAll("[data-copy-email]").forEach((button) => {
         button.addEventListener("click", async () => {
