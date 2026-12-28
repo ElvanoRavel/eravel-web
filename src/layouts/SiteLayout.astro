@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import "../styles/theme.css";
+
+const { title = "Elvano - Portfolio" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d1a" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+    <script>
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const pauseAutoplayVideos = () => {
+        if (!reducedMotion.matches) return;
+        document.querySelectorAll("video[autoplay]").forEach((video) => video.pause());
+      };
+      pauseAutoplayVideos();
+      reducedMotion.addEventListener("change", pauseAutoplayVideos);
+
+      document.querySelectorAll("[data-copy-email]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const email = button.getAttribute("data-copy-email");
+          if (!email) return;
+          try {
+            await navigator.clipboard.writeText(email);
+            const feedback = button.closest(".page-seven-card")?.querySelector(".copy-feedback");
+            if (feedback) {
+              feedback.textContent = "email copied";
+              window.setTimeout(() => { feedback.textContent = ""; }, 1800);
+            }
+          } catch {
+            window.location.href = `mailto:${email}`;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

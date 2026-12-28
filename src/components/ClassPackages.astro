@@ -1,0 +1,442 @@
+---
+const { activeTrack = "blue" } = Astro.props;
+
+const packageDescription = "E-book dan mendapatkan akses ke video pembelajaran.";
+const blueTeamPackages = [
+  {
+    id: "blue-team-basic",
+    name: "Basic",
+    price: "Rp199.000",
+    topics: ["Log Analysis", "Incident Response", "System Hardening", "Linux & Windows Security"],
+    sessions: "4x",
+  },
+  {
+    id: "blue-team-intermediate",
+    name: "Intermediate",
+    price: "Rp399.000",
+    topics: ["IOC Analysis", "Threat Hunting", "Threat Intelligence", "SIEM Fundamentals"],
+    sessions: "8x",
+  },
+  {
+    id: "blue-team-expert",
+    name: "Expert",
+    price: "Rp799.000",
+    description:
+      "E-book dan mendapatkan akses ke video pembelajaran. Ditambah capstone project, dan evaluasi hasil praktik.",
+    topics: ["Digital Forensic", "Network Traffic", "Detection Engineering", "Advanced Incident Response"],
+    sessions: "12x",
+  },
+  {
+    id: "blue-team-complete-track",
+    name: "Complete Track",
+    price: "Rp1.700.000",
+    description:
+      "E-book dan akses video pembelajaran, capstone project, serta evaluasi hasil praktik.",
+    topics: [
+      "Log Analysis",
+      "Incident Response",
+      "System Hardening",
+      "Linux & Windows Security",
+      "IOC Analysis",
+      "Threat Hunting",
+      "Threat Intelligence",
+      "SIEM Fundamentals",
+      "Digital Forensic",
+      "Network Traffic",
+      "Detection Engineering",
+      "Advanced Incident Response",
+    ],
+    sessions: "24x",
+  },
+];
+
+const redTeamPackages = [
+  {
+    id: "red-team-basic",
+    name: "Basic",
+    price: "Rp199.000",
+    topics: ["Port Scanning", "Reconnaissance", "Linux & Networking", "Basic Web Security"],
+    sessions: "4x",
+  },
+  {
+    id: "red-team-intermediate",
+    name: "Intermediate",
+    price: "Rp399.000",
+    topics: ["Advanced Recon", "Web Exploitation", "Privilege Escalation", "Service Enumeration"],
+    sessions: "8x",
+  },
+  {
+    id: "red-team-expert",
+    name: "Expert",
+    price: "Rp799.000",
+    description:
+      "E-book dan mendapatkan akses ke video pembelajaran. Ditambah capstone project, dan evaluasi hasil praktik.",
+    topics: ["Advanced Pentesting", "Active Directory", "MITRE ATT&CK", "Attack Chain Analysis"],
+    sessions: "12x",
+  },
+  {
+    id: "red-team-complete-track",
+    name: "Complete Track",
+    price: "Rp1.700.000",
+    description:
+      "E-book dan akses video pembelajaran, capstone project, serta evaluasi hasil praktik.",
+    topics: [
+      "Port Scanning",
+      "Reconnaissance",
+      "Linux & Networking",
+      "Basic Web Security",
+      "Advanced Recon",
+      "Web Exploitation",
+      "Privilege Escalation",
+      "Service Enumeration",
+      "Advanced Pentesting",
+      "Active Directory",
+      "MITRE ATT&CK",
+      "Attack Chain Analysis",
+    ],
+    sessions: "24x",
+  },
+];
+
+const malwareDevelopmentPackages = [
+  {
+    id: "malware-development-basic",
+    name: "Basic",
+    price: "Rp550.000",
+    topics: ["PE File Format", "C & Python Basics", "Malware Fundamentals", "Windows/Linux Internals"],
+    sessions: "4x",
+  },
+  {
+    id: "malware-development-intermediate",
+    name: "Intermediate",
+    price: "Rp1.250.000",
+    topics: ["Win API & Syscalls", "Modular Implant Lab", "Evasion - C2 Concepts", "Process Injection & Persistence"],
+    sessions: "8x",
+  },
+  {
+    id: "malware-development-expert",
+    name: "Expert",
+    price: "Rp2.250.000",
+    description:
+      "E-book dan mendapatkan akses ke video pembelajaran. Ditambah capstone project, dan evaluasi hasil praktik.",
+    topics: ["Rootkit & Kernel", "Capstone Project", "Custom C2 & Evasion", "Reverse Engineering & MITRE ATT&CK"],
+    sessions: "12x",
+  },
+  {
+    id: "malware-development-complete-track",
+    name: "Complete Track",
+    price: "Rp3.300.000",
+    description:
+      "E-book dan akses video pembelajaran, capstone project, serta evaluasi hasil praktik.",
+    topics: [
+      "PE File Format",
+      "C & Python Basics",
+      "Malware Fundamentals",
+      "Windows/Linux Internals",
+      "Win API & Syscalls",
+      "Modular Implant Lab",
+      "Evasion - C2 Concepts",
+      "Process Injection & Persistence",
+      "Rootkit & Kernel",
+      "Capstone Project",
+      "Custom C2 & Evasion",
+      "Reverse Engineering & MITRE ATT&CK",
+    ],
+    sessions: "24x",
+  },
+];
+
+const packages = {
+  blue: blueTeamPackages,
+  red: redTeamPackages,
+  maldev: malwareDevelopmentPackages,
+}[activeTrack] ?? blueTeamPackages;
+---
+
+<main class="class-details-page">
+  <div class="class-details-shell">
+    <a class="class-details-back" href="/#apps">
+      <span aria-hidden="true">&lt;</span>
+      <span>Back to home</span>
+    </a>
+
+    <header class="class-details-heading">
+      <h1>Class Packages</h1>
+    </header>
+
+    <nav class="class-track-list" aria-label="Class tracks">
+      <a
+        class={`class-track ${activeTrack === "blue" ? "is-selected" : ""}`}
+        href="/classes/"
+        aria-current={activeTrack === "blue" ? "page" : undefined}
+      >
+        Blue Team
+      </a>
+      <a
+        class={`class-track ${activeTrack === "red" ? "is-selected" : ""}`}
+        href="/classes/red-team/"
+        aria-current={activeTrack === "red" ? "page" : undefined}
+      >
+        Red Team
+      </a>
+      <a
+        class={`class-track ${activeTrack === "maldev" ? "is-selected" : ""}`}
+        href="/classes/malware-development/"
+        aria-current={activeTrack === "maldev" ? "page" : undefined}
+      >
+        Malware Development
+      </a>
+    </nav>
+
+    <div class="class-package-grid">
+      {packages.map((classPackage) => (
+        <article class="class-package-card" aria-labelledby={`${classPackage.id}-title`}>
+          <header class="class-package-heading">
+            <div class="class-package-name">
+              <h3 id={`${classPackage.id}-title`}>{classPackage.name}</h3>
+              <p>Termasuk E-Sertifikat</p>
+              <p class="class-package-meetings">{classPackage.sessions} pertemuan</p>
+            </div>
+            <p class="class-package-price">{classPackage.price}</p>
+          </header>
+
+          <p class="class-package-description">{classPackage.description ?? packageDescription}</p>
+
+          <section class="class-package-content" aria-labelledby={`${classPackage.id}-topics-title`}>
+            <h4 id={`${classPackage.id}-topics-title`}>Materi yang dipelajari</h4>
+            <ul class="class-package-topics">
+              {classPackage.topics.map((topic) => <li>{topic}</li>)}
+            </ul>
+          </section>
+        </article>
+      ))}
+    </div>
+  </div>
+</main>
+
+<style>
+  .class-details-page {
+    min-height: 100svh;
+    padding: clamp(24px, 5vw, 56px) 20px;
+    background-color: var(--space-bg-raised);
+    background-image: var(--space-vertical-lines);
+    background-position: left top;
+    background-repeat: repeat-x;
+    background-size: calc(100% / 17) 100%;
+    color: var(--space-text);
+  }
+
+  .class-details-shell {
+    width: min(960px, 100%);
+    margin: 0 auto;
+  }
+
+  .class-details-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--space-muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 140ms ease;
+  }
+
+  .class-details-back:hover {
+    color: var(--space-text);
+  }
+
+  .class-details-back:focus-visible,
+  .class-track:focus-visible {
+    outline: 3px solid var(--space-blue-light);
+    outline-offset: 4px;
+  }
+
+  .class-details-heading {
+    margin: clamp(32px, 5vw, 56px) 0 28px;
+    text-align: center;
+  }
+
+  .class-details-heading h1 {
+    margin: 0;
+    font-family: "Space Grotesk", "Manrope", sans-serif;
+    font-size: clamp(30px, 4.5vw, 48px);
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+  }
+
+  .class-track-list {
+    display: grid;
+    width: min(800px, 100%);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 24px);
+    margin: 0 auto 22px;
+    border-bottom: 1px solid var(--space-border);
+  }
+
+  .class-track {
+    display: grid;
+    min-height: 48px;
+    place-items: center;
+    padding: 8px 4px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--space-muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+  }
+
+  .class-track.is-selected {
+    border-bottom-color: var(--space-blue-light);
+    color: var(--space-text);
+  }
+
+  .class-track:not(.is-selected):hover {
+    color: var(--space-text);
+  }
+
+  .class-track.is-unavailable {
+    cursor: default;
+  }
+
+  .class-package-grid {
+    display: flex;
+    width: min(800px, 100%);
+    flex-direction: column;
+    gap: 16px;
+    margin-inline: auto;
+  }
+
+  .class-package-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--space-border);
+    border-radius: 16px;
+    background: var(--space-surface);
+    transition: border-color 140ms ease;
+  }
+
+  .class-package-card:hover {
+    border-color: rgba(131, 170, 255, 0.36);
+  }
+
+  .class-package-card:last-child {
+    border-color: var(--space-border);
+    background: var(--space-surface);
+  }
+
+  .class-package-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .class-package-heading h3 {
+    margin: 0;
+    font-family: "Space Grotesk", "Manrope", sans-serif;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .class-package-name p {
+    margin: 7px 0 0;
+    color: var(--space-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .class-package-name .class-package-meetings {
+    margin-top: 4px;
+  }
+
+  .class-package-price {
+    margin: 0;
+    color: var(--space-text);
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  .class-package-description {
+    margin: 18px 0;
+    color: var(--space-muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .class-package-content {
+    flex: 1;
+    padding-top: 17px;
+    border-top: 1px solid var(--space-border);
+  }
+
+  .class-package-content h4 {
+    margin: 0 0 12px;
+    color: var(--space-text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .class-package-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 32px;
+    margin: 0;
+    padding-left: 18px;
+    list-style: disc;
+  }
+
+  .class-package-topics li {
+    min-width: 0;
+    padding: 2px 0;
+    color: var(--space-text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .class-package-topics li::marker {
+    color: var(--space-blue-light);
+    font-size: 0.8em;
+  }
+
+  @media (max-width: 520px) {
+    .class-details-page {
+      padding: 24px 16px 36px;
+    }
+
+    .class-track-list {
+      gap: 6px;
+    }
+
+    .class-track {
+      align-content: start;
+      min-height: 52px;
+      padding: 12px 4px;
+      font-size: 12px;
+    }
+
+    .class-package-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .class-package-description {
+      font-size: 15px;
+    }
+
+    .class-package-topics {
+      grid-template-columns: 1fr;
+    }
+
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Navigation from "./Navigation.astro";
+---
+
+<main class="page-one" id="top">
+  <Navigation />
+
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title"><span>Hey, I'm Elvano.</span></h1>
+    <p class="hero-description">
+      Founder of DevSec Indonesia and Centa Limited, building in cybersecurity,
+      software and digital services.
+    </p>
+    <div class="actions">
+      <a class="card card-dark" href="#work">
+        <span>See my work</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+      <a class="card card-light" href="#apps">
+        <span>Explore classes</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="walker" aria-hidden="true">
+    <span class="speech-bubble">
+      <span>Hi, welcome to my portfolio.</span>
+      <span class="bubble-tail"></span>
+    </span>
+    <span class="walker-sprite"></span>
+  </div>
+</main>

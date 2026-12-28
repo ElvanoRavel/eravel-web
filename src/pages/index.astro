@@ -1,0 +1,23 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Hero from "../components/Hero.astro";
+import Business from "../components/Business.astro";
+import Classes from "../components/Classes.astro";
+import Work from "../components/Work.astro";
+import PageSix from "../components/PageSix.astro";
+import PageSeven from "../components/PageSeven.astro";
+---
+
+<SiteLayout>
+  <Hero />
+  <Classes />
+  <Business />
+  <Work id="work" title="My Work" continuation />
+  <Work id="work-more" title="Another Work" />
+  <PageSix />
+  <PageSeven />
+</SiteLayout>
+
+<script>
+  import "../scripts/main.js";
+</script>

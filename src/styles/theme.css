@@ -1,0 +1,511 @@
+:root {
+  color-scheme: dark;
+  --space-bg: #080d1a;
+  --space-bg-raised: #0d1628;
+  --space-surface: #111c31;
+  --space-surface-raised: #17243c;
+  --space-border: rgba(160, 180, 214, 0.2);
+  --space-text: #eef4ff;
+  --space-muted: #a6b4ca;
+  --space-blue: #4169e1;
+  --space-blue-light: #83aaff;
+  --space-cyan: #79d5f5;
+  --space-vertical-lines: linear-gradient(
+    90deg,
+    transparent calc(50% - 1px),
+    rgba(131, 170, 255, 0.14) 50%,
+    transparent calc(50% + 1px)
+  );
+}
+
+html,
+body {
+  background: var(--space-bg-raised);
+}
+
+body {
+  color: var(--space-text);
+  font-family: "Manrope", Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page-one {
+  background-color: var(--space-bg);
+  color: var(--space-text);
+}
+
+.intro {
+  color: var(--space-text);
+}
+
+.page-one::before {
+  display: none;
+}
+
+.page-one::after,
+.page-six::after {
+  --section-edge-color: var(--space-bg-raised);
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 18px;
+  background-image:
+    var(--space-vertical-lines),
+    linear-gradient(var(--section-edge-color), var(--section-edge-color)),
+    repeating-linear-gradient(
+      90deg,
+      var(--section-edge-color) 0 20px,
+      transparent 20px 36px
+    );
+  background-position: left top, left bottom, left top;
+  background-repeat: repeat-x, no-repeat, repeat-x;
+  background-size: calc(100% / 17) 100%, 100% 8px, 100% 100%;
+  content: "";
+  pointer-events: none;
+}
+
+.intro h1,
+.brands-content h2,
+.classes-title,
+.classes-intro h2,
+.class-card h3,
+.class-laptop-title,
+.screen-title,
+.work-title,
+.malware-project-copy h3,
+.work-project h3,
+.about-title,
+.about-panel h3,
+.page-seven-content h2,
+.page-seven-say-hi,
+.class-details-heading h1 {
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.intro h1 span {
+  left: 0;
+  transform: none;
+}
+
+.intro p {
+  color: #d3def0;
+}
+
+.nav-shell {
+  border: 1px solid var(--space-border);
+  border-radius: 18px;
+  background: rgba(8, 13, 26, 0.78);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  clip-path: none;
+  color: var(--space-text);
+}
+
+.nav-shell::before {
+  display: none;
+}
+
+.brand-photo {
+  border-color: var(--space-blue-light);
+}
+
+.nav-links a {
+  transition: color 140ms ease, transform 140ms ease;
+}
+
+.nav-links a:hover {
+  color: var(--space-blue-light);
+}
+
+.call-link,
+.card {
+  border: 1px solid var(--space-border);
+  border-radius: 12px;
+  background: var(--space-surface);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  clip-path: none;
+  filter: none;
+  transition: transform 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.call-link::before,
+.card::before {
+  display: none;
+}
+
+.call-link {
+  border-color: transparent;
+  background: var(--space-blue);
+  color: #fff;
+}
+
+.call-link:hover,
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(34, 75, 175, 0.28);
+  filter: none;
+}
+
+.card-dark {
+  border-color: var(--space-border);
+  background: rgba(17, 28, 49, 0.9);
+  color: var(--space-text);
+}
+
+.card-light {
+  border-color: transparent;
+  background: var(--space-blue);
+  color: #fff;
+}
+
+.speech-bubble {
+  border: 1px solid rgba(131, 170, 255, 0.65);
+  border-radius: 12px;
+  background: rgba(13, 22, 40, 0.94);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  color: var(--space-text);
+  backdrop-filter: blur(12px);
+}
+
+.bubble-tail {
+  border-color: rgba(131, 170, 255, 0.65);
+  background: #0d1628;
+}
+
+.brands-page {
+  background: var(--space-bg-raised);
+  color: var(--space-text);
+}
+
+.brands-content h2,
+.brands-content .brands-heading h2 {
+  color: var(--space-text);
+}
+
+.title-tight-glyph {
+  left: 0;
+  margin-right: 0;
+}
+
+.brands-heading p,
+.business-card-main p,
+.business-card-description,
+.country-carousel-item small {
+  color: var(--space-muted);
+}
+
+.brand-feature-line,
+.brand-caption {
+  border: 1px solid var(--space-border);
+  border-radius: 999px;
+  background: rgba(65, 105, 225, 0.12);
+  color: var(--space-text);
+  clip-path: none;
+}
+
+.brand-feature-dot {
+  border-radius: 50%;
+  background: var(--space-cyan);
+  box-shadow: 0 0 12px rgba(121, 213, 245, 0.55);
+}
+
+.brand-caption {
+  border-color: var(--space-border);
+}
+
+.company-logo-wrap strong,
+.business-card-main h3 {
+  color: var(--space-text);
+  font-family: "Space Grotesk", "Manrope", sans-serif;
+}
+
+.country-carousel-item .country-flag {
+  border-color: var(--space-border);
+  border-radius: 8px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+.classes-page {
+  align-content: safe center;
+  background: var(--space-bg-raised);
+  color: var(--space-text);
+}
+
+.classes-title,
+.classes-package-price,
+.classes-package-benefits li,
+.class-card h3 {
+  color: var(--space-text);
+}
+
+.classes-mentor-row::before,
+.classes-mentor-row::after {
+  background: linear-gradient(90deg, transparent, rgba(131, 170, 255, 0.42));
+}
+
+.classes-mentor-card {
+  border-color: var(--space-border);
+  background:
+    radial-gradient(circle at 0% 50%, rgba(121, 213, 245, 0.13), transparent 42%),
+    linear-gradient(135deg, var(--space-surface), var(--space-surface-raised));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.classes-mentor-card:hover {
+  box-shadow: 0 16px 34px rgba(34, 75, 175, 0.25);
+}
+
+.classes-mentor-card:focus-visible,
+.classes-page a:focus-visible {
+  outline-color: var(--space-blue-light);
+}
+
+.classes-mentor-label {
+  color: var(--space-text);
+}
+
+.classes-mentor-arrow {
+  background: var(--space-blue);
+  color: #fff;
+}
+
+.classes-package-level,
+.classes-package-installments,
+.classes-package-includes h3,
+.class-card p {
+  color: var(--space-muted);
+}
+
+.classes-package-benefits li {
+  border-color: var(--space-border);
+}
+
+.work-page {
+  background: var(--space-bg-raised);
+  color: var(--space-text);
+}
+
+.work-page-more {
+  background: var(--space-bg-raised);
+}
+
+.work-title,
+.malware-project-copy h3,
+.work-project h3 {
+  color: var(--space-text);
+}
+
+.malware-project-copy p,
+.work-project p {
+  color: var(--space-muted);
+}
+
+.work-preview {
+  border-color: var(--space-border);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+}
+
+.work-browser-bar {
+  border-bottom-color: var(--space-border);
+  background: rgba(13, 22, 40, 0.96);
+  color: var(--space-text);
+}
+
+.work-browser-mark {
+  background: var(--space-blue-light);
+  box-shadow: 13px 0 0 var(--space-cyan), 26px 0 0 #b5a5ff;
+}
+
+.work-link {
+  border: 1px solid var(--space-border);
+  background: var(--space-blue);
+  color: #fff;
+}
+
+.page-six {
+  position: relative;
+  background: var(--space-bg-raised);
+  color: var(--space-text);
+}
+
+.page-six::after {
+  --section-edge-color: var(--space-bg);
+}
+
+.about-title,
+.about-copy .about-intro {
+  color: var(--space-text);
+}
+
+.about-copy p,
+.about-panel ul {
+  color: var(--space-muted);
+}
+
+.about-panel {
+  border: 1px solid var(--space-border);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(23, 36, 60, 0.96), rgba(17, 28, 49, 0.96));
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.32);
+}
+
+.about-panel h3 {
+  color: var(--space-text);
+}
+
+.about-panel h3 span,
+.about-panel li::before {
+  background: var(--space-cyan);
+}
+
+.about-divider {
+  background: var(--space-border);
+}
+
+.about-social {
+  border-color: var(--space-border);
+  background: var(--space-surface-raised);
+  color: var(--space-text);
+  box-shadow: none;
+}
+
+.page-seven {
+  background-color: var(--space-bg);
+}
+
+.page-seven-content h2 {
+  color: var(--space-text);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+}
+
+.page-seven-say-hi {
+  border: 1px solid rgba(131, 170, 255, 0.4);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4169e1, #3156c7);
+  box-shadow: 0 12px 32px rgba(25, 55, 145, 0.38);
+  color: #fff;
+}
+
+.page-seven-card {
+  border: 1px solid var(--space-border);
+  border-radius: 20px;
+  background: rgba(10, 17, 32, 0.9);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(16px);
+}
+
+.page-seven-card p {
+  color: var(--space-text);
+}
+
+.page-seven-primary,
+.page-seven-copy {
+  border: 1px solid var(--space-border);
+  border-radius: 12px;
+  background: var(--space-blue);
+  box-shadow: none;
+  color: #fff;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+.page-seven-primary:hover,
+.page-seven-copy:hover {
+  transform: translateY(-2px);
+  background: #5279ec;
+}
+
+.page-seven-copy {
+  background: var(--space-surface-raised);
+}
+
+.page-seven-copy:hover {
+  background: #202f4b;
+}
+
+.page-seven-email {
+  border-bottom-color: var(--space-border);
+  color: var(--space-text);
+}
+
+.page-seven-rule {
+  background: var(--space-border);
+}
+
+.page-seven-social {
+  border: 1px solid var(--space-border);
+  border-radius: 12px;
+  background: var(--space-surface-raised);
+  color: var(--space-text);
+  box-shadow: none;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.page-seven-social:hover {
+  transform: translateY(-2px);
+  background: var(--space-blue);
+}
+
+.copy-feedback {
+  color: var(--space-cyan);
+}
+
+.nav-links a:focus-visible,
+.call-link:focus-visible,
+.card:focus-visible,
+.page-seven a:focus-visible,
+.page-seven button:focus-visible {
+  outline: 2px solid var(--space-blue-light);
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  .nav-shell.menu-open {
+    border-radius: 18px;
+    clip-path: none;
+  }
+
+  .nav-shell.menu-open::before {
+    display: none;
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--space-blue-light);
+  }
+
+  .menu-toggle span {
+    background: var(--space-text);
+  }
+
+  .nav-links {
+    border: 1px solid var(--space-border);
+    border-radius: 14px;
+    background: rgba(13, 22, 40, 0.98);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.36);
+    color: var(--space-text);
+    backdrop-filter: blur(18px);
+  }
+}
+
+.brands-page,
+.classes-page,
+.work-page,
+.page-six {
+  background-color: var(--space-bg-raised);
+  background-image: var(--space-vertical-lines);
+  background-position: left top;
+  background-repeat: repeat-x;
+  background-size: calc(100% / 17) 100%;
+}
+

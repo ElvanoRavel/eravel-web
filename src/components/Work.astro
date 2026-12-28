@@ -1,0 +1,100 @@
+---
+const { id = "work", title = "My Work", continuation = false } = Astro.props;
+const titleId = `${id}-title`;
+const firstName = continuation ? "Malware" : "Drafer";
+const firstBrowserName = continuation ? "Malware" : "drafer.app";
+const secondName = continuation ? "NFC Relay" : "Discord-bot";
+const secondBrowserName = continuation ? "NFC Relay" : "Discord-bot";
+---
+
+<section class={`work-page ${continuation ? "work-page-malware" : "work-page-more"}`} id={id} aria-labelledby={titleId}>
+  <h2 class="work-title" id={titleId}>{title}</h2>
+
+  {continuation ? (
+    <div class="malware-laptop-section">
+      <div class="malware-tablet">
+        <div class="tablet-frame">
+          <span class="tablet-camera"></span>
+          <div class="tablet-screen malware-tablet-screen">
+            <video
+              class="malware-tablet-video"
+              src="/assets/MlVid.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-hidden="true"
+              tabindex="-1"
+            >
+              Your browser does not support HTML video.
+            </video>
+          </div>
+        </div>
+      </div>
+      <div class="malware-project-copy">
+          <p>A controlled malware project for security research and malware-development concepts, demonstrated only in authorized environments.</p>
+      </div>
+    </div>
+  ) : (
+  <div class="work-grid">
+    <article class="work-project">
+      <div class="work-preview work-preview-drafer" role="img" aria-label="Drafer app preview">
+        <div class="work-browser-bar">
+          <span class="work-browser-mark"></span>
+          <span>{firstBrowserName}</span>
+          <span class="work-browser-dots">•••</span>
+        </div>
+        {continuation ? (
+          <video
+            class="malware-preview-video"
+            src="/assets/MlVid.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            Your browser does not support HTML video.
+          </video>
+        ) : (
+          <img class="drafer-preview-image" src="/assets/PicDrafer2.png" alt="" />
+        )}
+      </div>
+
+      <h3>{firstName}</h3>
+      <p>A video editing app for fast, creative edits—think CapCut-style workflows, effects and transitions.</p>
+    </article>
+
+    <article class="work-project">
+      <div class="work-preview work-preview-nfc" role="img" aria-label="NFC Relay project preview">
+        <div class="work-browser-bar">
+          <span class="work-browser-mark"></span>
+          <span>NFC Relay</span>
+          <span class="work-browser-dots">•••</span>
+        </div>
+        <img class="nfc-preview-image" src="/assets/nfc-payment.png" alt="" />
+      </div>
+
+      <h3>NFC Relay</h3>
+      <p>An NFC-focused project exploring contactless interactions, payment flows and connected physical systems.</p>
+    </article>
+
+    <article class="work-project">
+      <div class="work-preview work-preview-studyzone" role="img" aria-label="Discord bot project preview">
+        <div class="work-browser-bar">
+          <span class="work-browser-mark"></span>
+          <span>{secondBrowserName}</span>
+          <span class="work-browser-dots">•••</span>
+        </div>
+        <img class="discord-preview-image" src="/assets/PicDiscord.png" alt="" />
+      </div>
+
+      <h3>{secondName}</h3>
+      <p>I build and develop Discord bots for communities, with custom commands, moderation, automation and server features.</p>
+    </article>
+  </div>
+  )}
+</section>
