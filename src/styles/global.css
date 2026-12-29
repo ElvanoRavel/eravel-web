@@ -974,6 +974,53 @@ a {
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+  background: #000;
+}
+
+.class-laptop-screen,
+.malware-tablet-screen {
+  background: #000;
+}
+
+.video-status {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #000;
+  color: #f2f5ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+[data-video-state="loading"] .video-status,
+[data-video-state="error"] .video-status,
+[data-video-state="paused"] .video-status {
+  display: flex;
+}
+
+[data-video-state="error"] .video-spinner,
+[data-video-state="paused"] .video-spinner {
+  display: none;
+}
+
+.video-spinner {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  border: 2px solid rgba(242, 245, 255, 0.35);
+  border-top-color: #83aaff;
+  border-radius: 50%;
+  animation: video-spinner-rotate 750ms linear infinite;
+}
+
+@keyframes video-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .classes-page .laptop-base {
@@ -2705,6 +2752,10 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .country-track {
+    animation: none;
+  }
+
+  .video-spinner {
     animation: none;
   }
 

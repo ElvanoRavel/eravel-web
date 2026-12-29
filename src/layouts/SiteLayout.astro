@@ -28,8 +28,21 @@ const { title = "Elvano - Portfolio" } = Astro.props;
         if (!reducedMotion.matches) return;
         document.querySelectorAll("video[autoplay]").forEach((video) => video.pause());
       };
+      const setVideoState = (video, state, message) => {
+        const container = video.parentElement;
+        if (!container) return;
+        container.dataset.videoState = state;
+        const status = container.querySelector(".video-status-message");
+        if (status && message) status.textContent = message;
+      };
+      lazyVideos.forEach((video) => {
+        video.addEventListener("loadstart", () => setVideoState(video, "loading", "Loading video..."));
+        video.addEventListener("canplay", () => setVideoState(video, "ready"));
+        video.addEventListener("error", () => setVideoState(video, "error", "Video could not be loaded."));
+      });
       const loadVideo = (video) => {
         if (reducedMotion.matches || !video.dataset.src) return;
+        setVideoState(video, "loading", "Loading video...");
         video.src = video.dataset.src;
         video.removeAttribute("data-src");
         video.load();
@@ -39,6 +52,10 @@ const { title = "Elvano - Portfolio" } = Astro.props;
         videoObserver = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
+            if (reducedMotion.matches) {
+              setVideoState(entry.target, "paused", "Preview paused.");
+              return;
+            }
             loadVideo(entry.target);
             if (!entry.target.dataset.src) videoObserver.unobserve(entry.target);
           });
@@ -46,6 +63,8 @@ const { title = "Elvano - Portfolio" } = Astro.props;
         lazyVideos.forEach((video) => videoObserver.observe(video));
       } else if (!reducedMotion.matches) {
         lazyVideos.forEach(loadVideo);
+      } else {
+        lazyVideos.forEach((video) => setVideoState(video, "paused", "Preview paused."));
       }
       pauseAutoplayVideos();
       reducedMotion.addEventListener("change", () => {
